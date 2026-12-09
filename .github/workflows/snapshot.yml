@@ -1,0 +1,44 @@
+name: Snapshot
+
+# Every 6 hours: sample new launchpad tokens, re-check survival, publish data/snapshot.json to the `data` branch.
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: snapshot
+  cancel-in-progress: false
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Fetch previous snapshot (keeps the survival history)
+        run: |
+          git fetch origin data --depth=1 || true
+          if git rev-parse --verify -q origin/data >/dev/null; then git show origin/data:snapshot.json > data/snapshot.json || true; fi
+      - name: Run snapshot
+        env:
+          COINGECKO_API_KEY: ${{ secrets.COINGECKO_API_KEY }}
+        run: npm run snapshot
+      - name: Publish to data branch
+        run: |
+          mkdir -p /tmp/out && cp data/snapshot.json /tmp/out/snapshot.json
+          cd /tmp/out
+          git init -q -b data
+          git config user.name "launch-graveyard-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add snapshot.json
+          git commit -qm "snapshot $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" data
