@@ -2,6 +2,8 @@
 
 **How long do Solana launchpad tokens survive?** Launch Graveyard samples thousands of fresh launches on pump.fun, LetsBonk (Raydium LaunchLab), Meteora DBC and Boop, checks which ones still have real liquidity and trading days later, and shows the result as survival curves, daily cohorts, the traits survivors share, and post-mortems of tokens that graduated and then died. A wallet check shows how many of the tokens a Solana wallet traded are now in the graveyard, and what they cost.
 
+**Live app: https://launch-graveyard.vercel.app**
+
 Built for the CoinGecko × Superteam **Long Tail** hackathon, Analytics, Data & Media track. Everything in it was built from 9 Dec 2026.
 
 ![Survival dashboard](docs/screenshot-survival.png)
