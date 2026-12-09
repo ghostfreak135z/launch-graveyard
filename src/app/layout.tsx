@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist_Mono, Inter_Tight } from "next/font/google";
 import { Attribution } from "@/components/Attribution";
 import "./globals.css";
 
-const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
+const display = Inter_Tight({ variable: "--font-display", subsets: ["latin"], weight: ["400", "500", "600"] });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 
 export const metadata: Metadata = {
@@ -15,25 +15,46 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
+    <html lang="en" className={`${display.variable} ${geistMono.variable}`}>
       <body className="min-h-screen flex flex-col">
-        <header className="border-b border-line">
-          <nav className="mx-auto max-w-6xl px-5 h-14 flex items-center gap-6 text-sm">
-            <Link href="/" className="font-semibold tracking-tight text-ink flex items-center gap-2">
-              <span aria-hidden className="text-accent">✝</span> Launch Graveyard
+        <header className="sticky top-0 z-30 bg-white/80 backdrop-blur-md">
+          <nav className="wrap h-14 grid grid-cols-[1fr_auto_1fr] items-center text-[13px]">
+            <Link href="/" className="font-semibold tracking-[-0.04em] text-[17px] text-ink">
+              launch<span className="text-accent">/</span>graveyard
             </Link>
-            <Link href="/" className="text-muted hover:text-ink">Survival</Link>
-            <Link href="/token" className="text-muted hover:text-ink">Token post-mortem</Link>
-            <Link href="/wallet" className="text-muted hover:text-ink">Wallet check</Link>
-            <span className="ml-auto hidden sm:block"><Attribution /></span>
+            <div className="hidden md:flex items-center gap-7 text-ink/80">
+              <Link href="/#survival" className="hover:text-accent">Survival</Link>
+              <Link href="/#cohorts" className="hover:text-accent">Cohorts</Link>
+              <Link href="/#survivors" className="hover:text-accent">Survivors</Link>
+              <Link href="/#post-mortems" className="hover:text-accent">Post-mortems</Link>
+              <Link href="/token" className="hover:text-accent">Token lookup</Link>
+            </div>
+            <div className="flex justify-end">
+              <Link href="/wallet" className="pill pill-dark !h-8 !text-[13px]">Check your wallet</Link>
+            </div>
           </nav>
         </header>
-        <main className="flex-1 mx-auto w-full max-w-6xl px-5 py-8">{children}</main>
-        <footer className="border-t border-line">
-          <div className="mx-auto max-w-6xl px-5 py-6 text-xs text-muted flex flex-wrap gap-x-6 gap-y-2 items-center">
-            <Attribution />
-            <span>On-chain Solana data via the CoinGecko API (GeckoTerminal).</span>
-            <span>Alive, dead and survival rates are Launch Graveyard&apos;s own labels, not CoinGecko fields. Not financial advice.</span>
+        <main className="flex-1 w-full">{children}</main>
+        <footer className="mt-24 border-t border-line">
+          <div className="wrap py-10 grid gap-6 md:grid-cols-[1.2fr_1fr] text-[13px] text-muted">
+            <div>
+              <div className="font-semibold tracking-[-0.04em] text-[17px] text-ink">
+                launch<span className="text-accent">/</span>graveyard
+              </div>
+              <p className="mt-2 max-w-md">
+                Retrospective research on Solana launchpad tokens. Alive, dead and survival rates are Launch Graveyard&apos;s own labels,
+                not CoinGecko fields. Nothing here is financial advice.
+              </p>
+            </div>
+            <div className="md:text-right space-y-2">
+              <Attribution />
+              <p>On-chain Solana data via the CoinGecko API (GeckoTerminal).</p>
+              <p>
+                <a className="hover:text-ink" href="https://github.com/ghostfreak135z/launch-graveyard" target="_blank" rel="noreferrer">
+                  Source on GitHub ↗
+                </a>
+              </p>
+            </div>
           </div>
         </footer>
       </body>

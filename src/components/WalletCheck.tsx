@@ -80,34 +80,34 @@ function Inner() {
   }
 
   return (
-    <div className="space-y-8">
-      <section className="max-w-2xl">
-        <p className="text-xs uppercase tracking-[0.2em] text-accent">Wallet check</p>
-        <h1 className="mt-2 text-3xl font-semibold tracking-tight">How many of your tokens are in the graveyard?</h1>
-        <p className="text-muted mt-3 text-sm">
+    <div className="wrap pt-20 pb-10 space-y-10">
+      <section className="max-w-2xl mx-auto text-center">
+        <span className="eyebrow">The Wallet Check</span>
+        <h1 className="mt-4 text-[40px] md:text-[56px] leading-[1.02]">How many of your tokens are in the <span className="accent-word">graveyard</span>?</h1>
+        <p className="text-ink/60 mt-4 text-[15px]">
           Connect a Solana wallet and sign a message to prove it&apos;s yours, or paste any address. We look at the tokens it traded
           and holds, mark each one alive or dead with the same rule as the survival chart, and add up what the dead ones cost.
         </p>
-        <div className="mt-5 flex flex-wrap items-center gap-3">
-          <WalletMultiButton style={{ background: "#c9b37e", color: "#000", height: 40, borderRadius: 8, fontSize: 14 }} />
+        <div className="mt-8 flex flex-wrap justify-center items-center gap-2">
+          <WalletMultiButton style={{ background: "#000", color: "#fff", height: 44, borderRadius: 999, fontSize: 14, fontWeight: 500, padding: "0 22px", fontFamily: "inherit" }} />
           {publicKey ? (
             <button
               onClick={runSigned}
               disabled={busy || !signMessage}
-              className="border border-line rounded-lg px-4 h-10 text-sm hover:border-accent disabled:opacity-50"
+              className="pill pill-light disabled:opacity-50"
             >
               {busy ? "Checking…" : "Sign and check my wallet"}
             </button>
           ) : null}
         </div>
-        <form onSubmit={runPasted} className="mt-4 flex gap-2">
+        <form onSubmit={runPasted} className="mt-4 flex gap-2 p-1.5 rounded-full bg-panel">
           <input
             value={addr}
             onChange={(e) => setAddr(e.target.value)}
             placeholder="…or paste a wallet address"
-            className="flex-1 bg-panel border border-line rounded-md px-3 py-2 text-sm font-mono"
+            className="flex-1 bg-transparent px-4 py-2 text-sm font-mono outline-none"
           />
-          <button disabled={busy || !addr.trim()} className="border border-line rounded-md px-4 text-sm hover:border-accent disabled:opacity-50">
+          <button disabled={busy || !addr.trim()} className="pill pill-dark disabled:opacity-50">
             {busy ? "Checking…" : "Check"}
           </button>
         </form>
@@ -139,7 +139,7 @@ function Report({ r }: { r: Result }) {
         )}
         <OursNote>alive / dead</OursNote>
         <a
-          className="border border-line rounded-md px-3 py-1 hover:border-accent text-ink"
+          className="pill pill-dark !h-8 !px-4 text-[12px]"
           target="_blank"
           rel="noreferrer"
           href={`https://x.com/intent/tweet?text=${encodeURIComponent(shareText)}`}
@@ -150,10 +150,10 @@ function Report({ r }: { r: Result }) {
           <Attribution />
         </span>
       </div>
-      <div className="panel overflow-x-auto">
+      <div className="panel p-3 overflow-x-auto">
         <table className="w-full text-sm num">
           <thead className="text-xs text-muted text-left">
-            <tr className="border-b border-line">
+            <tr>
               <th className="p-3 font-normal">Token</th>
               <th className="p-3 font-normal">Launchpad</th>
               <th className="p-3 font-normal">Status</th>
@@ -166,7 +166,7 @@ function Report({ r }: { r: Result }) {
           </thead>
           <tbody>
             {r.rows.map((x) => (
-              <tr key={x.mint} className="border-b border-line/60">
+              <tr key={x.mint} className="border-t border-line">
                 <td className="px-3 py-2">
                   <Link href={`/token/${x.mint}`} className="hover:text-accent">
                     {x.symbol}
@@ -195,9 +195,9 @@ function Report({ r }: { r: Result }) {
 
 function Stat({ k, v, tone }: { k: string; v: string; tone?: "alive" | "dead" }) {
   return (
-    <div className="panel p-4">
-      <div className="text-xs text-muted">{k}</div>
-      <div className={`text-2xl mt-1 ${tone === "dead" ? "text-dead" : tone === "alive" ? "text-alive" : ""}`}>{v}</div>
+    <div className="panel px-5 py-4">
+      <div className="text-[12px] text-muted">{k}</div>
+      <div className={`text-[26px] tracking-[-0.03em] mt-1 ${tone === "dead" ? "text-accent" : tone === "alive" ? "text-alive" : ""}`}>{v}</div>
     </div>
   );
 }

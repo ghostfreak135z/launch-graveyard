@@ -66,10 +66,10 @@ export interface Snapshot {
 }
 
 export const LAUNCHPADS: { id: LaunchpadId; name: string; color: string }[] = [
-  { id: "pump-fun", name: "pump.fun", color: "#5fd38d" },
-  { id: "raydium-launchlab", name: "LetsBonk (Raydium LaunchLab)", color: "#f5a524" },
-  { id: "meteora-dbc", name: "Meteora DBC", color: "#7c8cff" },
-  { id: "boop-fun", name: "Boop", color: "#ff6b9a" },
+  { id: "pump-fun", name: "pump.fun", color: "#ff4665" },
+  { id: "raydium-launchlab", name: "LetsBonk (Raydium LaunchLab)", color: "#7d2bc4" },
+  { id: "meteora-dbc", name: "Meteora DBC", color: "#111111" },
+  { id: "boop-fun", name: "Boop", color: "#f5a524" },
 ];
 
 export const DEFAULT_RULE = { minLiq: 5000, minVol: 1000 };
